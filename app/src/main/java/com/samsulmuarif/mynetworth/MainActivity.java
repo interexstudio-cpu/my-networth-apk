@@ -172,7 +172,7 @@ public class MainActivity extends Activity {
         webView.evaluateJavascript(
                 "(function(){ if(window.__handleAndroidBack){ return window.__handleAndroidBack(); } return 'EXIT'; })()",
                 value -> {
-                    if (value == null || "null".equals(value) || ""EXIT"".equals(value)) {
+                    if (value == null || "null".equals(value) || "\"EXIT\"".equals(value)) {
                         MainActivity.super.onBackPressed();
                     }
                 }
@@ -192,7 +192,7 @@ public class MainActivity extends Activity {
         if (name == null || name.trim().isEmpty()) {
             return "file-my-networth";
         }
-        return name.replaceAll("[\\/:*?"<>|]", "_").trim();
+        return name.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
     }
 
     private String resolveDisplayName(Uri uri, String fallback) {
